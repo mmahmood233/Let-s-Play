@@ -10,8 +10,7 @@ A RESTful CRUD API built with Spring Boot and MongoDB, featuring user management
 - Role-based Authorization (Admin/User)
 - Password Hashing with BCrypt
 - Input Validation
-- MongoDB Injection Prevention
-- Comprehensive Error Handling
+- Error Handling
 - CORS Configuration
 - Rate Limiting
 
@@ -28,7 +27,11 @@ A RESTful CRUD API built with Spring Boot and MongoDB, featuring user management
 brew services start mongodb-community
 ```
 
-2. Clone the repository and navigate to the project directory
+2. Clone the repository:
+```bash
+git clone https://github.com/mmahmood233/Let-s-Play.git
+cd Let-s-Play
+```
 
 3. Build the project:
 ```bash
@@ -63,12 +66,14 @@ The API will be available at `http://localhost:8080`
 
 ## Testing
 
-Use the provided test scripts or tools like Postman/cURL to test the endpoints.
+Import `LetsPlay_API_Tests.postman_collection.json` into Postman, or follow [TESTING_INSTRUCTIONS.md](TESTING_INSTRUCTIONS.md). There are no automated tests yet.
 
 ## Security
 
 - Passwords are hashed using BCrypt
 - JWT tokens for authentication
 - Role-based access control
-- Input validation to prevent injection attacks
-- Sensitive data is not exposed in responses
+- Input validation
+- Passwords are left out of responses
+
+Set your own `jwt.secret` in `src/main/resources/application.properties` before you run this anywhere but your own computer.
